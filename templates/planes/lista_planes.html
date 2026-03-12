@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Planes de estudio{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+    <div>
+        <h2 class="fw-bold mb-1">Planes de estudio</h2>
+        <p class="text-muted mb-0">Listado general de propuestas curriculares registradas en la plataforma.</p>
+    </div>
+    <a href="{% url 'crear_plan' %}" class="btn btn-primary">+ Nuevo plan</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Facultad</th>
+                        <th>Nivel</th>
+                        <th>Modalidad</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for plan in planes %}
+                    <tr>
+                        <td>{{ plan.nombre }}</td>
+                        <td>{{ plan.facultad.nombre }}</td>
+                        <td>{{ plan.get_nivel_display }}</td>
+                        <td>{{ plan.get_modalidad_display }}</td>
+                        <td>
+    {% if plan.estado == 'borrador' %}
+        <span class="badge bg-secondary">Borrador</span>
+    {% elif plan.estado == 'sometido' %}
+        <span class="badge bg-info text-dark">Sometido</span>
+    {% elif plan.estado == 'en_revision' %}
+        <span class="badge bg-warning text-dark">En revisión</span>
+    {% elif plan.estado == 'aprobado' %}
+        <span class="badge bg-success">Aprobado</span>
+    {% elif plan.estado == 'rechazado' %}
+        <span class="badge bg-danger">Rechazado</span>
+    {% endif %}
+</td>
+                        <td>{{ plan.fecha_creacion|date:"d/m/Y" }}</td>
+                        <td class="d-flex gap-1">
+    <a href="{% url 'detalle_plan' plan.id %}" class="btn btn-sm btn-outline-primary">Ver</a>
+    <a href="{% url 'editar_plan' plan.id %}" class="btn btn-sm btn-outline-warning">Editar</a>
+    <a href="{% url 'eliminar_plan' plan.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No hay planes registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

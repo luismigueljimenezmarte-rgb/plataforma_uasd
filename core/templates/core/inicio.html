@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio | Plataforma UASD{% endblock %}
+
+{% block content %}
+
+<div class="hero-box p-4 p-md-5 shadow-sm mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="fw-bold mb-3">Sistema de Gestión de Planes de Estudio</h1>
+            <p class="mb-4">
+                Plataforma web para registrar, revisar y dar seguimiento a propuestas curriculares de la UASD.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'lista_planes' %}" class="btn btn-light">Ver planes</a>
+                <a href="{% url 'crear_plan' %}" class="btn btn-outline-light">Registrar plan</a>
+            </div>
+        </div>
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <div class="bg-white text-primary rounded-4 p-4 shadow-sm">
+                <h6 class="text-muted">Total registrado</h6>
+                <h1 class="fw-bold mb-0">{{ total_planes }}</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4 col-lg-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Borradores</h6>
+                <h3 class="fw-bold">{{ borradores }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Sometidos</h6>
+                <h3 class="fw-bold">{{ sometidos }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">En revisión</h6>
+                <h3 class="fw-bold">{{ en_revision }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Aprobados</h6>
+                <h3 class="fw-bold text-success">{{ aprobados }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Rechazados</h6>
+                <h3 class="fw-bold text-danger">{{ rechazados }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Usuarios</h6>
+                <h3 class="fw-bold">3</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Últimos planes registrados</h5>
+        <a href="{% url 'lista_planes' %}" class="btn btn-sm btn-outline-primary">Ver todos</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Facultad</th>
+                        <th>Nivel</th>
+                        <th>Modalidad</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for plan in ultimos_planes %}
+                    <tr>
+                        <td>{{ plan.nombre }}</td>
+                        <td>{{ plan.facultad.nombre }}</td>
+                        <td>{{ plan.get_nivel_display }}</td>
+                        <td>{{ plan.get_modalidad_display }}</td>
+                        <td>
+                            {% if plan.estado == 'borrador' %}
+                                <span class="badge bg-secondary">Borrador</span>
+                            {% elif plan.estado == 'sometido' %}
+                                <span class="badge bg-info text-dark">Sometido</span>
+                            {% elif plan.estado == 'en_revision' %}
+                                <span class="badge bg-warning text-dark">En revisión</span>
+                            {% elif plan.estado == 'aprobado' %}
+                                <span class="badge bg-success">Aprobado</span>
+                            {% elif plan.estado == 'rechazado' %}
+                                <span class="badge bg-danger">Rechazado</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No hay planes registrados todavía.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

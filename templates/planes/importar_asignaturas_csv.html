@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Importar asignaturas{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Importar asignaturas desde CSV</h4>
+                <small class="text-muted">{{ periodo.plan.nombre }} - {{ periodo.nombre }}</small>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    El archivo CSV debe contener estas columnas:
+                    <strong>codigo, nombre, creditos, horas_teoricas, horas_practicas, prerequisito, descripcion</strong>
+                </p>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Archivo CSV</label>
+                        {{ form.archivo }}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Importar</button>
+                        <a href="{% url 'lista_asignaturas' periodo.id %}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+
+                <hr>
+
+                <h6>Ejemplo de estructura del CSV</h6>
+                <pre class="bg-light p-3 rounded small mb-0">codigo,nombre,creditos,horas_teoricas,horas_practicas,prerequisito,descripcion
+INF-101,Introducción a la Programación,4,3,2,,Fundamentos básicos de programación
+MAT-101,Matemática I,4,4,0,,Bases matemáticas para informática
+INF-102,Lógica Matemática,3,3,0,,Estudio de lógica proposicional</pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

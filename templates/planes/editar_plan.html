@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar plan{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Editar plan de estudio</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+<div class="mb-3">
+    <label class="form-label">Facultad</label>
+    {{ form.facultad }}
+    <div class="mt-2">
+        <a href="{% url 'crear_facultad' %}" class="btn btn-sm btn-outline-primary">+ Agregar facultad</a>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Nombre</label>
+    {{ form.nombre }}
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Nivel</label>
+        {{ form.nivel }}
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Modalidad</label>
+        {{ form.modalidad }}
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Estado</label>
+        {{ form.estado }}
+    </div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Descripción general</label>
+    {{ form.descripcion }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Área disciplinar</label>
+    {{ form.area_disciplinar }}
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-3">
+        <label class="form-label">Duración (años)</label>
+        {{ form.duracion_anios }}
+    </div>
+    <div class="col-md-3 mb-3">
+        <label class="form-label">Cantidad de períodos</label>
+        {{ form.cantidad_periodos }}
+    </div>
+    <div class="col-md-3 mb-3">
+        <label class="form-label">Total de asignaturas</label>
+        {{ form.total_asignaturas }}
+    </div>
+    <div class="col-md-3 mb-3">
+        <label class="form-label">Total de créditos</label>
+        {{ form.total_creditos }}
+    </div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Objetivo general</label>
+    {{ form.objetivo_general }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Perfil de ingreso</label>
+    {{ form.perfil_ingreso }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Perfil de egreso</label>
+    {{ form.perfil_egreso }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Justificación</label>
+    {{ form.justificacion }}
+</div>
+
+<div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Guardar plan</button>
+    <a href="/planes/" class="btn btn-outline-secondary">Cancelar</a>
+</div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

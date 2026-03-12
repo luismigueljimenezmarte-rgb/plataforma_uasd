@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle del plan{% endblock %}
+
+{% block content %}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">{{ plan.nombre }}</h4>
+        <div class="d-flex gap-2">
+            <a href="{% url 'crear_evaluacion' plan.id %}" class="btn btn-primary btn-sm">Evaluar</a>
+            <a href="{% url 'editar_plan' plan.id %}" class="btn btn-outline-warning btn-sm">Editar</a>
+            <a href="{% url 'eliminar_plan' plan.id %}" class="btn btn-outline-danger btn-sm">Eliminar</a>
+            <a href="{% url 'lista_planes' %}" class="btn btn-outline-primary btn-sm">Volver</a>
+            <a href="{% url 'lista_periodos' plan.id %}" class="btn btn-outline-dark btn-sm">Períodos</a>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h6 class="text-muted">Facultad</h6>
+                <p>{{ plan.facultad.nombre }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-muted">Nivel</h6>
+                <p>{{ plan.get_nivel_display }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-muted">Modalidad</h6>
+                <p>{{ plan.get_modalidad_display }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-muted">Estado</h6>
+                <p>
+                    {% if plan.estado == 'borrador' %}
+                        <span class="badge bg-secondary">Borrador</span>
+                    {% elif plan.estado == 'sometido' %}
+                        <span class="badge bg-info text-dark">Sometido</span>
+                    {% elif plan.estado == 'en_revision' %}
+                        <span class="badge bg-warning text-dark">En revisión</span>
+                    {% elif plan.estado == 'aprobado' %}
+                        <span class="badge bg-success">Aprobado</span>
+                    {% elif plan.estado == 'rechazado' %}
+                        <span class="badge bg-danger">Rechazado</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="col-12">
+                <h6 class="text-muted">Descripción general</h6>
+                <p>{{ plan.descripcion }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-muted">Área disciplinar</h6>
+                <p>{{ plan.area_disciplinar }}</p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="text-muted">Duración</h6>
+                <p>{{ plan.duracion_anios }} años</p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="text-muted">Cantidad de períodos</h6>
+                <p>{{ plan.cantidad_periodos }}</p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="text-muted">Total de asignaturas</h6>
+                <p>{{ plan.total_asignaturas }}</p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="text-muted">Total de créditos</h6>
+                <p>{{ plan.total_creditos }}</p>
+            </div>
+
+            <div class="col-12">
+                <h6 class="text-muted">Objetivo general</h6>
+                <p>{{ plan.objetivo_general|default:"No especificado." }}</p>
+            </div>
+
+            <div class="col-12">
+                <h6 class="text-muted">Perfil de ingreso</h6>
+                <p>{{ plan.perfil_ingreso|default:"No especificado." }}</p>
+            </div>
+
+            <div class="col-12">
+                <h6 class="text-muted">Perfil de egreso</h6>
+                <p>{{ plan.perfil_egreso|default:"No especificado." }}</p>
+            </div>
+
+            <div class="col-12">
+                <h6 class="text-muted">Justificación</h6>
+                <p>{{ plan.justificacion|default:"No especificada." }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-muted">Fecha de registro</h6>
+                <p>{{ plan.fecha_creacion|date:"d/m/Y H:i" }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-muted">Creado por</h6>
+                <p>
+                    {% if plan.creado_por %}
+                        {{ plan.creado_por.username }}
+                    {% else %}
+                        No especificado
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Historial de evaluaciones</h5>
+    </div>
+    <div class="card-body">
+        {% for evaluacion in evaluaciones %}
+            <div class="border rounded p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <strong>
+                        {% if evaluacion.evaluador %}
+                            {{ evaluacion.evaluador.username }}
+                        {% else %}
+                            Evaluador no especificado
+                        {% endif %}
+                    </strong>
+                    <small class="text-muted">{{ evaluacion.fecha|date:"d/m/Y H:i" }}</small>
+                </div>
+
+                <p class="mb-2">{{ evaluacion.observaciones }}</p>
+
+                <p class="mb-0">
+                    {% if evaluacion.decision == 'pendiente' %}
+                        <span class="badge bg-warning text-dark">Pendiente</span>
+                    {% elif evaluacion.decision == 'aprobado' %}
+                        <span class="badge bg-success">Aprobado</span>
+                    {% elif evaluacion.decision == 'rechazado' %}
+                        <span class="badge bg-danger">Rechazado</span>
+                    {% endif %}
+                </p>
+            </div>
+        {% empty %}
+            <p class="text-muted mb-0">Este plan todavía no tiene evaluaciones registradas.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
